@@ -59,16 +59,14 @@ CREATE TABLE order_items (
 );
 
 -- ============================================================
--- Sample data: Register an admin through the UI after setup,
--- or use the default admin below (password = admin123).
+-- Admin account: register one through the app's RegisterFrame
+-- with role = ADMIN after the schema is loaded.
 --
--- To generate your own hash: run the app and use RegisterFrame
--- with role = ADMIN.
+-- This file deliberately does not ship a pre-seeded admin with a
+-- published password. A default admin whose password is written in
+-- the repository is a back door: anyone who can read the repo can
+-- sign in to any deployment that used this schema unchanged.
 -- ============================================================
-INSERT IGNORE INTO users (name, email, password_hash, role) VALUES
-('Admin', 'admin@cartcraft.com',
- '<removed-seeded-admin-hash>',
- 'ADMIN');
 
 -- Sample products (skip if you already have data)
 INSERT IGNORE INTO products (name, price, stock) VALUES

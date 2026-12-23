@@ -9,16 +9,24 @@ import java.sql.DriverManager;
  * Every DAO and utility class calls {@code DBConnection.getConnection()} to obtain
  * a JDBC connection to the MySQL database {@code db_cartcraft} running on localhost.
  *
- * Configuration:
- *   URL  : jdbc:mysql://localhost:3306/db_cartcraft
- *   User : root
- *   Pass : root
+ * Configuration (environment variables, with local defaults):
+ *   CRAFTCRAFT_DB_URL  : jdbc:mysql://localhost:3306/db_cartcraft
+ *   CRAFTCRAFT_DB_USER : root
+ *   CRAFTCRAFT_DB_PASS : (empty)
+ *
+ * Set the three variables to point the app at your own database without
+ * editing this file. Do not commit real credentials here.
  */
 public class DBConnection {
 
-    private static final String URL  = "jdbc:mysql://localhost:3306/db_cartcraft";
-    private static final String USER = "root";
-    private static final String PASS = "root";
+    private static String env(String key, String fallback) {
+        String value = System.getenv(key);
+        return (value == null || value.isEmpty()) ? fallback : value;
+    }
+
+    private static final String URL  = env("CRAFTCRAFT_DB_URL",  "jdbc:mysql://localhost:3306/db_cartcraft");
+    private static final String USER = env("CRAFTCRAFT_DB_USER", "root");
+    private static final String PASS = env("CRAFTCRAFT_DB_PASS", "");
 
     /**
      * Open and return a new JDBC Connection.

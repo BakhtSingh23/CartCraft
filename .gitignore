@@ -1,0 +1,25 @@
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.jks
+*.keystore
+credentials*.json
+service-account*.json
+
+# Build output and IDE files
+*.class
+out/
+target/
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
